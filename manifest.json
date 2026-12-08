@@ -1,0 +1,27 @@
+{
+  "id": "browser",
+  "name": "Browser",
+  "version": "0.1.0",
+  "about": "Opens a public web page the way a browser asks for it and reads what it says. It does not run a page's scripts, so pages that are built by them come back empty. Other plugins use it for sites that have no service of their own.",
+  "runs": false,
+  "writes": [],
+  "hosts": ["*:443"],
+  "memory_mb": 32,
+  "settings": [],
+  "leaves": "The address of each page opened goes to that website, as from any browser.",
+  "actions": [
+    {
+      "name": "open",
+      "about": "Open a public web page and read it: its title and text, or its data if it is JSON. Follows where the page sends you.",
+      "approval": "never",
+      "input": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "The page's whole address, starting with https://." },
+          "accept": { "type": "string", "description": "What to ask for, such as application/json; left out, a page." }
+        },
+        "required": ["url"]
+      }
+    }
+  ]
+}
